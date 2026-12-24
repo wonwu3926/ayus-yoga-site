@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ayus yoga | 영광읍 요가 · 플라잉 요가</title>
+<style>*{box-sizing:border-box}
+:root{--green:#3d5b45;--sand:#eeeade;--sage:#b8c5af;scroll-padding-top:82px}
+body{margin:0;background:#fbf9f5;color:#253329;font:16px/1.65 "Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
+a,button{font:inherit;color:inherit;text-decoration:none;cursor:pointer}
+button{border:0;padding:0;background:none}
+.wrap{width:min(88%,1160px);margin:auto}
+header{background:white;position:sticky;top:0;z-index:2;border-bottom:1px solid #0001}
+header .wrap,nav,.card:last-child{display:flex;align-items:center}
+header .wrap{height:80px;justify-content:space-between}
+.logo{font:bold 30px Arial,sans-serif;letter-spacing:-1.3px}
+nav{gap:clamp(20px,3vw,42px);font-weight:500}
+a:hover,summary:hover{ text-decoration:underline;text-underline-offset:5px}
+.btn{background:var(--green);color:white;padding:12px 26px;border-radius:4px;display:inline-block;font-weight:600}
+.btn:hover{background:#273f30;text-decoration:none}
+#toggle,.mobile{display:none}
+.hero{background:linear-gradient(90deg,#ebe6da 50%,var(--sage) 50%)}
+.hero .wrap,.split{display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.hero .wrap{min-height:clamp(345px,32vw,470px)}
+svg{color:var(--green);fill:currentColor;display:block;width:100%}
+.hero svg{width:77%;justify-self:center;margin:0 0 4% 12%}
+h1,h2{font-family:"AppleMyungjo","Batang",serif;letter-spacing:-.04em;line-height:1.38;margin:0 0 30px}
+h1{font-size:clamp(34px,4vw,56px)}
+h2{font-size:34px;text-align:center}
+section,footer{padding:64px 0}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.card{background:white;border:1px solid #e0dbd0;border-radius:7px;overflow:hidden;text-align:left;transition:box-shadow .2s}
+.card:hover{box-shadow:0 5px 18px #23372a21;border-color:var(--green)}
+.card svg{background:var(--tone)}
+.card:nth-child(1){--tone:#dce4d3}
+.card:nth-child(2){--tone:#efdbca}
+.card:nth-child(3){--tone:#d4dfe3}
+.card:nth-child(4){--tone:#e9dfcc}
+.card>span:last-child{display:block;padding:16px 7%;font-size:19px;font-weight:600}
+.card:last-child{grid-column:1/-1;justify-content:center;border-color:#96a093;gap:14px;background:transparent}
+.card:last-child>span:last-child{padding:17px 0}
+.calendar{width:23px;height:22px;border:2px solid;border-radius:4px;position:relative}
+.calendar:before{content:"";position:absolute;top:-5px;left:3px;width:9px;height:7px;border-inline:2px solid}
+.calendar:after{content:"";position:absolute;top:6px;width:100%;border-top:2px solid}
+#schedule{background:var(--sand);text-align:center}
+table{width:100%;border-collapse:collapse;background:white}
+th,td{padding:12px;border:1px solid #dedacf}
+th{color:white;background:var(--green)}
+.split{gap:10%;align-items:start}
+.split h2{text-align:left;margin-bottom:16px}
+p{line-height:1.85;white-space:pre-line}
+#menu{margin-left:auto}
+#topics{position:relative;margin-left:3vw}
+summary{cursor:pointer;list-style:none;padding:12px 20px;font-weight:600;background:var(--green);color:white;border-radius:5px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"";display:inline-block;width:7px;height:7px;border:solid white;border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg);margin-left:12px}
+details[open] summary:after{transform:rotate(225deg)}
+#topics div{position:absolute;top:calc(100% + 8px);right:0;width:240px;background:white;border:1px solid #dddcd2;border-radius:8px;box-shadow:0 10px 22px #20352a20;max-height:calc(100dvh - 150px);overflow:auto}
+#topics a{display:block;padding:12px 18px}
+#topics a:hover,#topics a:focus{background:#edf1e9}
+#guide{padding:42px 0;text-align:center;border-bottom:1px solid #deded3}
+#guide h2{margin-bottom:6px}
+#guide .wrap>p{margin:0;color:#526353}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px auto;text-align:left}
+article{background:white;border:1px solid #deded3;border-radius:8px;padding:20px 24px}
+article:target{background:#edf2e8;border-color:var(--green)}
+article:focus{outline:2px solid var(--green)}
+article h3{margin:0 0 6px;color:var(--green)}
+article p{margin:0;line-height:1.65}
+#guide a{font-weight:600;color:var(--green)}
+footer{background:#253329;color:#fff}
+footer .btn{background:var(--sand);color:#253329}
+dialog{border:none;border-radius:12px;background:#fbf9f5;color:inherit;text-align:center;width:min(92%,460px);padding:54px 20px 36px}
+dialog::backdrop{background:#16261dc0}
+dialog h2{font-size:26px;margin-bottom:14px}
+dialog button{position:absolute;top:4px;right:8px;font-size:28px;width:44px}
+@media(max-width:940px){
+  #toggle{display:block;font:26px Arial;width:38px;height:44px;order:3}
+  #topics{margin-left:auto;margin-right:6px}
+  summary{font-size:14px;padding:10px 12px}
+  nav{display:none;position:absolute;top:100%;left:0;width:100%;background:white;padding:18px 6% 28px;box-shadow:0 12px 16px #0001}
+  [aria-expanded=true]+nav{display:grid;gap:14px}
+  .grid{gap:12px}
+  .card>span:last-child{font-size:16px;padding:12px 5%}
+  .wrap{width:92%}
+}
+@media(max-width:760px){
+  :root{scroll-padding-top:62px}
+  header .wrap{height:62px}
+  .logo{font-size:24px}
+  .wrap{width:90%}
+  .hero,.hero .wrap{background:var(--sage)}
+  .hero .wrap{width:100%;display:block;min-height:0}
+  .hero .wrap>div{background:#ebe6da;padding:30px 6%}
+  h1{font-size:clamp(29px,8vw,38px);margin-bottom:18px}
+  .hero svg{width:min(60%,300px);margin:auto;padding:8px 0 14px}
+  .btn{padding:10px 20px;font-size:15px}
+  section,footer{padding:36px 0}
+  h2{font-size:26px;margin-bottom:20px}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .card>span:last-child{font-size:clamp(14px,3.8vw,17px)}
+  .split{display:block}
+  #teacher{padding-top:0}
+  footer .split>div+div{margin-top:32px}
+  footer{padding-bottom:115px}
+  #guide{padding:30px 0}
+  .answers{grid-template-columns:1fr;gap:10px;margin:18px 0}
+  article{padding:16px}
+  #guide p{font-size:15px}
+  .mobile{display:flex;position:fixed;bottom:0;left:0;width:100%;text-align:center;background:var(--green);color:white;font-size:14px;font-weight:600;padding-bottom:env(safe-area-inset-bottom)}
+  .mobile a{flex:1;padding:15px 0}
+  .mobile a:first-child{background:#263e2d}
+  html{scroll-padding-bottom:80px}
+}
+</style>
+<body id="home">
+<div hidden><svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="meditate" viewBox="0 0 320 240">
+    <circle cx="265" cy="46" r="39" fill="#f9e7bb"/>
+    <circle cx="160" cy="68" r="25"/>
+    <g stroke="currentColor" stroke-width="21" fill="none">
+      <path d="M160 105V184M96 160L160 111 224 160" stroke-linecap="round"/>
+      <path d="M160 180L74 214 190 224M160 180L246 214 130 224" stroke-linejoin="bevel"/>
+    </g>
+  </symbol>
+  <symbol id="pose0" viewBox="0 0 200 150">
+    <circle cx="99" cy="39" r="15"/><circle cx="83" cy="31" r="8"/>
+    <path d="M93 52Q78 61 77 91Q71 130 109 129L145 124Q158 113 143 108L126 110Q145 87 110 76Q117 66 102 52"/>
+    <path d="M93 76Q85 100 95 104L119 112" fill="none" stroke="var(--tone)" stroke-width="3" stroke-linecap="round"/>
+    <path d="M96 119L64 124Q54 133 72 133L120 130Z"/>
+  </symbol>
+  <symbol id="pose1" viewBox="0 0 200 150">
+    <path d="M63 0L42 83Q40 105 100 137Q160 105 158 83L137 0H131L148 84L100 119L52 84L69 0Z"/>
+    <circle cx="100" cy="56" r="14"/>
+    <path d="M89 50Q78 35 73 56L85 53M111 50Q122 35 127 56L115 53M86 73Q100 69 114 73L110 99L100 110L90 99Z"/>
+    <path d="M54 59Q100 105 146 59M82 99L100 113L118 99" stroke="currentColor" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <path d="M95 60Q100 65 105 60" stroke="var(--tone)" fill="none" stroke-width="2"/>
+  </symbol>
+  <symbol id="pose2" viewBox="0 0 200 150">
+    <circle cx="100" cy="46" r="12"/>
+    <path d="M100 69L76 40L100 10L124 40Z M104 83L69 103L101 114M104 83V138" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="9"/>
+    <path d="M88 61H112L108 91H91Z"/>
+  </symbol>
+  <symbol id="pose3" viewBox="0 0 200 150">
+    <path d="M85 0L73 95L86 93L91 0ZM136 0L143 44L150 46L142 0ZM85 110Q125 149 145 76Q122 103 85 110"/>
+    <circle cx="146" cy="59" r="13"/><circle cx="133" cy="52" r="7"/>
+    <path d="M135 61Q111 90 80 98L50 95L30 112Q30 120 51 108Q109 119 143 72Z"/>
+  </symbol>
+</svg>
+</div>
+<header><div class="wrap">
+<a class="logo" href="#home">Ayus yoga</a>
+<button id="toggle" aria-controls="menu" aria-expanded="false" aria-label="메뉴">☰</button>
+<nav id="menu">
+<a href="#about">요가원 소개</a><a href="#classes">수업 안내</a>
+<a href="#teacher">강사 소개</a><a href="#schedule">시간표</a>
+<a href="#contact">오시는 길</a>
+</nav>
+<details id="topics"><summary>회원 이용안내</summary>
+<div><a href="#guide">이용안내 전체 보기</a><a href="#registration">상담 및 등록 안내</a><a href="#rules">수업 등록 및 수강규정</a><a href="#refund">환불 · 양도 · 정지 안내</a><a href="#studio">수련실 이용 안내</a><a href="#contact">상담 연락처</a></div>
+</details></div></header>
+<main>
+<div class="hero"><div class="wrap">
+<div><h1>숨을 고르는 시간,<br>몸이 편안해지는 곳</h1>
+<a class="btn" href="#schedule">시간표 보기　→</a></div>
+<svg viewBox="0 0 320 240" aria-hidden="true"><use href="#meditate" width="320" height="240"/></svg>
+</div></div>
+<section id="guide"><div class="wrap"><h2>회원 이용안내</h2>
+<p>상담 전, 등록 방법과 수강규정을 먼저 확인해 주세요.</p>
+<div class="answers"><article id="registration" tabindex="-1"><h3>상담 및 등록 안내</h3><p>관심 있는 수업과 편한 요일, 시간을 알려주세요. 참여 가능한 수업과 등록 절차를 안내해 드립니다.</p><a href="#contact">상담 연락처 보기 →</a></article><article id="rules" tabindex="-1"><h3>수업 등록 및 수강규정</h3><p>수강료와 이용 기간, 결석 시 보강 기준은 현재 안내를 준비하고 있습니다.</p></article><article id="refund" tabindex="-1"><h3>환불 · 양도 · 정지 안내</h3><p>수강권 종류와 이용 시작일을 알려주시면 환불, 양도 또는 이용 정지에 관한 기준과 절차를 안내해 드립니다.</p></article><article id="studio" tabindex="-1"><h3>수련실 이용 안내</h3><p>수련실은 영광군 영광읍 신남로 209-3 2층에 있습니다.
+수업별 복장과 매트 지참 안내는 준비 중입니다.</p></article></div>
+<a href="#contact">추가 상담 및 오시는 길 →</a></div></section>
+<section class="wrap" id="classes"><h2>수업 안내</h2>
+<div class="grid"><button class="card" data-panel="course0"><svg viewBox="0 0 200 150" aria-hidden="true">
+          <circle cx="163" cy="34" r="21" fill="#fbe9bf"/>
+          <use href="#pose0" width="200" height="150"/></svg>
+        <span>임산부 요가 <span aria-hidden="true">→</span></span></button><button class="card" data-panel="course1"><svg viewBox="0 0 200 150" aria-hidden="true">
+          <circle cx="163" cy="34" r="21" fill="#fbe9bf"/>
+          <use href="#pose1" width="200" height="150"/></svg>
+        <span>키즈 플라잉요가 <span aria-hidden="true">→</span></span></button><button class="card" data-panel="course2"><svg viewBox="0 0 200 150" aria-hidden="true">
+          <circle cx="163" cy="34" r="21" fill="#fbe9bf"/>
+          <use href="#pose2" width="200" height="150"/></svg>
+        <span>요가 <span aria-hidden="true">→</span></span></button><button class="card" data-panel="course3"><svg viewBox="0 0 200 150" aria-hidden="true">
+          <circle cx="163" cy="34" r="21" fill="#fbe9bf"/>
+          <use href="#pose3" width="200" height="150"/></svg>
+        <span>플라잉 요가 <span aria-hidden="true">→</span></span></button><button class="card" data-panel="course4"><span class="calendar" aria-hidden="true"></span>
+        <span>매월 주말 원데이 클래스 <span aria-hidden="true">→</span></span></button></div></section>
+<section id="schedule"><div class="wrap"><h2>주간 시간표</h2><p>시간표를 준비하고 있습니다.</p></div></section>
+<div class="wrap split">
+<section id="about"><h2>요가원 소개</h2><p>영광읍에 자리한 Ayus yoga입니다. 매트 위에서 호흡을 가다듬는 요가부터 해먹을 활용한 플라잉 요가까지, 나에게 맞는 수련을 찾아보세요.</p></section>
+<section id="teacher"><h2>강사 소개</h2><p>강사 소개를 준비하고 있습니다.</p></section>
+</div>
+</main>
+<footer id="contact"><div class="wrap split">
+<div><h2>상담 및 등록</h2><p>관심 있는 수업과 편한 요일, 시간을 알려주세요. 참여 가능한 수업과 등록 절차를 안내해 드립니다.</p><a class="btn" href="tel:0507-1329-3926">전화 상담　0507-1329-3926</a></div>
+<div><h2>오시는 길</h2><p>영광군 영광읍 신남로 209-3 2층</p>
+<a href="https://map.naver.com/p/search/%EC%98%81%EA%B4%91%EA%B5%B0%20%EC%98%81%EA%B4%91%EC%9D%8D%20%EC%8B%A0%EB%82%A8%EB%A1%9C%20209-3" target="_blank" rel="noopener">네이버 지도에서 보기 ↗</a></div>
+</div></footer>
+<div class="mobile"><a href="#guide">회원 이용안내</a><a href="#schedule">시간표</a><a href="#registration">상담 및 등록</a></div>
+<dialog id="course0" aria-labelledby="title0">
+        <form method="dialog"><button aria-label="닫기">×</button></form>
+        <h2 id="title0">임산부 요가</h2><p>수업 소개를 준비하고 있습니다.</p>
+        <a class="btn" href="#guide">회원 이용안내 보기</a></dialog><dialog id="course1" aria-labelledby="title1">
+        <form method="dialog"><button aria-label="닫기">×</button></form>
+        <h2 id="title1">키즈 플라잉요가</h2><p>수업 소개를 준비하고 있습니다.</p>
+        <a class="btn" href="#guide">회원 이용안내 보기</a></dialog><dialog id="course2" aria-labelledby="title2">
+        <form method="dialog"><button aria-label="닫기">×</button></form>
+        <h2 id="title2">요가</h2><p>수업 소개를 준비하고 있습니다.</p>
+        <a class="btn" href="#guide">회원 이용안내 보기</a></dialog><dialog id="course3" aria-labelledby="title3">
+        <form method="dialog"><button aria-label="닫기">×</button></form>
+        <h2 id="title3">플라잉 요가</h2><p>수업 소개를 준비하고 있습니다.</p>
+        <a class="btn" href="#guide">회원 이용안내 보기</a></dialog><dialog id="course4" aria-labelledby="title4">
+        <form method="dialog"><button aria-label="닫기">×</button></form>
+        <h2 id="title4">매월 주말 원데이 클래스</h2><p>수업 소개를 준비하고 있습니다.</p>
+        <a class="btn" href="#guide">회원 이용안내 보기</a></dialog>
+<script>
+const toggle = document.querySelector('#toggle')
+const topics = document.querySelector('#topics')
+function menu(open) {
+  toggle.setAttribute('aria-expanded', open)
+  toggle.textContent = open ? '×' : '☰'
+}
+document.addEventListener('click', event => {
+  if (!event.target.closest('#topics summary')) topics.open = false
+  if (event.target.closest('dialog a')) event.target.closest('dialog').close()
+  menu(event.target === toggle && toggle.getAttribute('aria-expanded') === 'false')
+  const card = event.target.closest('[data-panel]')
+  if (card) document.getElementById(card.dataset.panel).showModal()
+})
+document.addEventListener('keydown', event => {
+  if(event.key === 'Escape') {
+    menu(false)
+    if (topics.open) topics.querySelector('summary').focus()
+    topics.open = false
+  }
+})
+topics.addEventListener('focusout', event => {
+  if (event.relatedTarget && !topics.contains(event.relatedTarget)) topics.open = false
+})
+</script></body></html>
