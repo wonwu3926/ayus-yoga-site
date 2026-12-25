@@ -13,20 +13,15 @@
 <a class="quick-guide" href="guide.html">회원 이용안내</a><a id="toggle" href="menu.html?from=apply.html" aria-label="전체 메뉴">☰</a>
 </div></header>
 <main><div class="heading"><div class="wrap"><a href="index.html">홈</a> / <a href="guide.html">회원 이용안내</a><h1>수업 등록 · 상담 신청</h1></div></div>
-        <section class="wrap page"><div class="application"><p id="applyNote"></p>
-<div id="pending"><p>온라인 접수를 준비하고 있습니다. 지금은 전화로 신청해 주세요.</p><a class="btn" href="tel:0507-1329-3926;phone-context=+82">전화 상담　0507-1329-3926</a></div>
-<form id="request" method="post">
-<fieldset disabled>
-<legend>신청 유형</legend>
-<div class="choices"><label><input type="radio" name="신청 유형" value="수업 등록" required> 수업 등록</label>
-<label><input type="radio" name="신청 유형" value="상담 신청"> 상담 신청</label></div>
-<label>이름<input name="이름" autocomplete="name" maxlength="50" required></label>
-<label>연락처<input type="tel" name="연락처" autocomplete="tel" maxlength="24" pattern="[+]?[0-9](?:[ ]?-?[0-9]){7,14}" required></label>
-<label>관심 수업<select name="관심 수업"><option>상담 후 결정</option><option>임산부 요가</option><option>키즈 플라잉요가</option><option>요가</option><option>플라잉 요가</option><option>매월 주말 원데이 클래스</option></select></label>
-<label>희망 요일과 시간 · 문의 내용 (선택)<textarea name="문의" rows="4" maxlength="1200" placeholder="예) 화요일 저녁 수업에 참여하고 싶어요."></textarea></label>
-<label><input type="checkbox" required> 신청 내용과 연락처를 요가원에 전달하는 데 동의합니다.</label>
-<button class="btn">신청서 보내기</button>
-</fieldset><p role="status"></p></form>
+        <section class="wrap page"><div class="application">
+<p id="applyNote"></p>
+<p>관심 있는 수업과 희망 요일, 시간을 메일로 알려주세요.<br>아래 버튼을 누르면 메일 앱이 열립니다. 내용을 작성한 뒤 보내기를 눌러 주세요.</p>
+<div class="mail-actions">
+<a class="btn" data-subject="수업 등록" href="mailto:agyoga1121@gmail.com?subject=%EC%88%98%EC%97%85%20%EB%93%B1%EB%A1%9D">수업 등록 메일 쓰기 ↗</a>
+<a class="btn" data-subject="상담 신청" href="mailto:agyoga1121@gmail.com?subject=%EC%83%81%EB%8B%B4%20%EC%8B%A0%EC%B2%AD">상담 신청 메일 쓰기 ↗</a>
+</div>
+<div class="mail-address"><span id="recipient">agyoga1121@gmail.com</span><button type="button" id="copyEmail">주소 복사</button></div>
+<p role="status" id="copyStatus"></p>
 <a class="more" href="rules.html">수강 규정 확인하기 →</a></div></section></main>
 <footer><div class="wrap foot"><a class="logo" href="index.html">AYUS YOGA <span>&amp; FLYING</span></a>
 <span data-address>영광군 영광읍 신남로 209-3 2층, 아유스 요가&amp;플라잉</span><a href="contact.html">상담 및 오시는 길 →</a>
@@ -34,7 +29,7 @@
 <span data-network="instagram"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="4" width="24" height="24" rx="7"/><circle cx="16" cy="16" r="6"/><circle cx="23" cy="9" r="1"/></svg></span>
 <span data-network="blog"><svg viewBox="0 0 40 34" aria-hidden="true"><path d="M7 2h26q5 0 5 5v15q0 5-5 5h-9l-4 5-4-5H7q-5 0-5-5V7q0-5 5-5Z"/><text x="20" y="19" text-anchor="middle">blog</text></svg></span>
 </div></div></footer>
-<nav class="mobile" aria-label="빠른 이동"><a href="index.html">홈</a><a href="guide.html">이용안내</a><a href="schedule.html">시간표</a><a href="registration.html">상담 및 등록</a></nav>
+<nav class="mobile" aria-label="빠른 이동"><a href="index.html">홈</a><a href="guide.html">이용안내</a><a href="schedule.html">시간표</a><a href="apply.html" aria-current="page">상담 및 등록</a></nav>
 
 <script src="settings.js"></script>
 <script src="site-data.js"></script>

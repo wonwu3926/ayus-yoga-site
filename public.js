@@ -21,12 +21,23 @@ window.renderSocial = (social = {}) => {
 }
 
 const originalTitle = document.title.split(' | ')[0]
-let destination = null
-let sending = false
-let submitted = false
-const requestForm = document.querySelector('#request')
+const recipient = document.querySelector('#recipient')
+if (recipient) document.querySelector('#copyEmail').onclick = async () => {
+  const status = document.querySelector('#copyStatus')
+  try {
+    await navigator.clipboard.writeText(recipient.textContent)
+    status.textContent = '이메일 주소를 복사했습니다.'
+  } catch {
+    const range = document.createRange()
+    range.selectNodeContents(recipient)
+    const selection = window.getSelection()
+    selection.removeAllRanges()
+    selection.addRange(range)
+    status.textContent = '선택한 이메일 주소를 복사해 주세요.'
+  }
+}
 
-window.renderInfo = (data,db) => {
+window.renderInfo = (data) => {
   const {info,labels} = data
   const page = document.body.dataset.page
   const address = info.street+', '+info.name
@@ -67,55 +78,10 @@ window.renderInfo = (data,db) => {
       }
     }
   }
-  if (!requestForm) return
+  if (!recipient) return
   document.querySelector('#applyNote').textContent = info.notice
-  const fields = requestForm.querySelector('fieldset')
-  const options = fields.querySelector('select').options
-  ayus.groups.programs.forEach((key,i)=>{ options[i+1].textContent = labels[key] || ayus.descriptions[key][0] })
-  fields.querySelectorAll('[type=radio]').forEach((input,i)=>{
-    const hidden = info.kind!=='both' && info.kind!==['register','consult'][i]
-    input.disabled = hidden
-    input.closest('label').hidden = hidden
-    if (info.kind!=='both') input.checked = !hidden
-  })
-  const valid = info.intake==='inbox' ? !!db :
-    info.intake==='email' && /^[a-zA-Z0-9_-]+$/.test(info.formId)
-  destination = valid ? {info,db} : null
-  document.querySelector('#pending').hidden = !!destination
-  fields.disabled = !destination || sending || submitted
-}
-
-if (requestForm) requestForm.onsubmit = async event => {
-  event.preventDefault()
-  if (!destination || sending || submitted) return
-  const {info,db} = destination
-  const fields = requestForm.querySelector('fieldset')
-  const result = requestForm.querySelector('[role=status]')
-  const body = new FormData(requestForm)
-  if (!body.get('이름').trim()) {
-    result.textContent = '이름을 입력해 주세요.'
-    return
+  recipient.textContent = info.email
+  for (const link of document.querySelectorAll('[data-subject]')) {
+    link.href = 'mailto:'+info.email+'?subject='+encodeURIComponent(link.dataset.subject)
   }
-  sending = fields.disabled = true
-  result.textContent = '보내는 중입니다.'
-  try {
-    if (info.intake==='email') {
-      const res = await fetch('https://formspree.io/f/'+info.formId,{
-        method:'POST',headers:{Accept:'application/json'},body
-      })
-      if (!res.ok) throw Error()
-    } else {
-      const {error} = await db.from('ayus_requests').insert({
-        kind:body.get('신청 유형'),name:body.get('이름').trim(),phone:body.get('연락처'),
-        course:body.get('관심 수업'),message:body.get('문의')
-      })
-      if (error) throw error
-    }
-    submitted = true
-    requestForm.reset()
-    result.textContent = info.confirmation
-  } catch {
-    fields.disabled = !destination
-    result.textContent = '접수를 확인할 수 없습니다. 잠시 후 다시 시도하거나 전화로 문의해 주세요.'
-  } finally { sending = false }
 }
