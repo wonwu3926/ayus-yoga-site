@@ -110,10 +110,11 @@ window.renderInfo = (data) => {
   })
   const menuTitle = document.querySelector('.directory div:last-child h2')
   if (menuTitle) menuTitle.textContent = info.brand
-  document.title = (labels[page] || originalTitle)+' | '+info.brand
+  const title = ayus.groups.programs.includes(page) ? window.displayLabel(labels,page) : labels[page] || originalTitle
+  document.title = title+' | '+info.brand
   if (page==='index') document.querySelector('h1').textContent = info.headline
   if (ayus.groups.programs.includes(page) || ayus.groups.guides.includes(page))
-    document.querySelector('h1').textContent = labels[page] || originalTitle
+    document.querySelector('h1').textContent = title
   document.querySelectorAll('[data-address]').forEach(el => el.textContent = address)
   document.querySelectorAll('a[href^="tel:"]').forEach(el => {
     el.textContent = '전화 상담　'+info.phone
@@ -127,7 +128,7 @@ window.renderInfo = (data) => {
       encodeURIComponent(info.mapSearch || info.street.replace(/\s+\d+층.*$/,''))
   }
   for (const key of [...ayus.groups.programs,...ayus.groups.guides]) {
-    const label = labels[key] || ayus.descriptions[key][0]
+    const label = window.displayLabel(labels,key)
     for (const el of document.querySelectorAll('a[href="'+key+'.html"]')) {
       if (el.matches('.card')) el.querySelector(':scope > span:last-child').firstChild.textContent = label+' '
       else if (el.closest('.home-links,.guide-list,.directory')) {
@@ -143,7 +144,7 @@ window.renderInfo = (data) => {
   if (!form.isConnected) root.replaceChildren(form)
   form.dataset.email = info.email
   const select = form.querySelector('select')
-  const courses = ayus.groups.programs.map(key=>labels[key] || ayus.descriptions[key][0])
+  const courses = ayus.cardKeys.map(key=>window.displayLabel(labels,key))
   courses.push('상담 후 결정')
   courses.forEach((course,i)=>{
     if (!select.options[i+1]) select.add(new Option(course,course))

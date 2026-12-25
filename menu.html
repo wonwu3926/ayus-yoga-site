@@ -27,7 +27,7 @@
 (() => {
     const close = document.getElementById("toggle");
     const previous = new URLSearchParams(location.search).get("from");
-    const allowed = ["prenatal.html", "kids.html", "yoga.html", "flying.html", "weekend.html", "registration.html", "rules.html", "refund.html", "studio.html", "special.html", "apply.html", "index.html", "about.html", "teacher.html", "schedule.html", "classes.html", "guide.html", "contact.html"];
+    const allowed = ["yoga.html", "flying.html", "prenatal.html", "kids.html", "private.html", "group.html", "weekend.html", "registration.html", "rules.html", "refund.html", "studio.html", "special.html", "apply.html", "index.html", "about.html", "teacher.html", "schedule.html", "classes.html", "guide.html", "contact.html"];
     if (allowed.includes(previous)) {
         close.href = previous;
         close.setAttribute("aria-label", "메뉴 닫기");
