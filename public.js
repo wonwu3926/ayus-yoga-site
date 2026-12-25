@@ -22,8 +22,7 @@ window.renderSocial = (social = {}) => {
 
 const originalTitle = document.title.split(' | ')[0]
 const recipient = document.querySelector('#recipient')
-if (recipient) document.querySelector('#copyEmail').onclick = async () => {
-  const status = document.querySelector('#copyStatus')
+window.copyAddress = async (recipient,status) => {
   try {
     await navigator.clipboard.writeText(recipient.textContent)
     status.textContent = '이메일 주소를 복사했습니다.'
@@ -36,6 +35,8 @@ if (recipient) document.querySelector('#copyEmail').onclick = async () => {
     status.textContent = '선택한 이메일 주소를 복사해 주세요.'
   }
 }
+
+if (recipient) document.querySelector('#copyEmail').onclick = () => window.copyAddress(recipient,document.querySelector('#copyStatus'))
 
 window.renderInfo = (data) => {
   const {info,labels} = data
