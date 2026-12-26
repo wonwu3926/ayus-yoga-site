@@ -21,6 +21,17 @@ window.renderSocial = (social = {}) => {
 }
 
 const originalTitle = document.title.split(' | ')[0]
+function emphasizeAttendance(el){
+  const sentence='지각이나 중도 퇴실이 잦으면 수강이 제한될 수 있습니다.'
+  const text=el.textContent
+  const start=text.indexOf(sentence)
+  if(start<0)return
+  const emphasis=document.createElement('u')
+  emphasis.className='attendance'
+  emphasis.textContent=sentence
+  el.replaceChildren(text.slice(0,start),emphasis,text.slice(start+sentence.length))
+}
+
 window.renderPolicy=(topic,text,phone,page)=>{
   const sms=topic.querySelector('.guide-sms')
   sms.href='sms:'+phone.replace(/[^+0-9]/g,'')
@@ -86,6 +97,7 @@ window.renderPolicy=(topic,text,phone,page)=>{
         else for(const part of line.split(/(\d+개월|\d+주|\d+시간 전|\d+분 전)/))
           if(/^\d+(개월|주|시간 전|분 전)$/.test(part))add(li,'strong',part)
           else li.append(part)
+        if(page==='rules')emphasizeAttendance(li)
       }
     }
   }
@@ -146,6 +158,7 @@ window.applicationForm = ({email, special, dates, available}) => {
     const body=row.lastElementChild, toggle=row.querySelector('button'), check=row.querySelector('input')
     check.dataset.term=id
     body.firstChild.textContent=text
+    if(id==='rules')emphasizeAttendance(body.firstChild)
     const open=show=>{
       body.hidden=!show
       toggle.setAttribute('aria-expanded',String(show))
@@ -285,6 +298,7 @@ window.renderInfo = (data) => {
     const wording=document.querySelector('#term-rules .wording')
     if(wording){
       wording.textContent=rules
+      emphasizeAttendance(wording)
       document.querySelector('[data-term=rules]').checked=false
     }
   }
