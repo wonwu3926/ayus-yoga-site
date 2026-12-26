@@ -40,7 +40,11 @@ window.applicationForm = ({email, special, dates, available}) => {
       <label>희망 요일과 시간 (선택)<input name="희망시간" maxlength="80" placeholder="예) 화요일 저녁 7시"></label>`}
       <label>희망하는 등록 수강권 (선택)<input name="수강권" maxlength="50" placeholder="예) 주 2회 1개월권"></label>
       <label>운동 경험 여부와 내용<textarea name="운동경험" rows="2" maxlength="150" required placeholder="예) 필라테스 6개월 / 운동 경험 없음"></textarea></label>
-      <label>문의 내용 (선택)<textarea name="문의" rows="3" maxlength="600" placeholder="건강정보는 아래 건강정보 동의란에만 적어 주세요."></textarea></label>
+      <div class="healthInfo">
+        <div id="healthGuide" class="wording"></div>
+        <label>질병이나 주의할 점 (선택)<textarea name="건강정보" rows="2" maxlength="150" aria-describedby="healthGuide" placeholder="수업에 필요한 주의사항만 적어 주세요."></textarea></label>
+      </div>
+      <label>문의 내용 (선택)<textarea name="문의" rows="3" maxlength="600" placeholder="건강정보는 위의 주의사항 칸에만 적어 주세요."></textarea></label>
       <input hidden name="_honey" autocomplete="off" tabindex="-1">
       <h2>약관 및 개인정보 동의</h2>
       <div class="terms"></div>
@@ -65,6 +69,7 @@ window.applicationForm = ({email, special, dates, available}) => {
   ]
   for (const [id,title,required,text] of terms) {
     const row=document.createElement('div')
+    if(id==='health') form.querySelector('#healthGuide').textContent=text
     row.innerHTML=`<div class="termLine"><label><input type="checkbox" ${required?'required':''}><span>${title}</span>${required?'':'<small>선택</small>'}</label>
       <button type="button" aria-expanded="false" aria-label="${title} 자세히 보기" aria-controls="term-${id}"><span>자세히 보기</span></button></div>
       <div class="termBody" id="term-${id}" hidden><div class="wording"></div></div>`
@@ -76,15 +81,6 @@ window.applicationForm = ({email, special, dates, available}) => {
       toggle.setAttribute('aria-expanded',String(show))
     }
     toggle.onclick=()=>open(body.hidden)
-    if(id==='health'){
-      body.insertAdjacentHTML('beforeend','<label hidden>질병이나 주의할 점 (선택)<textarea name="건강정보" disabled rows="2" maxlength="150" placeholder="수업에 필요한 주의사항만 적어 주세요."></textarea></label>')
-      const health=body.querySelector('textarea')
-      check.onchange=()=>{
-        health.disabled=health.parentElement.hidden=!check.checked
-        if(check.checked) open(true)
-        else health.value=''
-      }
-    }
     form.querySelector('.terms').append(row)
   }
   const guardian=form.querySelector('.guardian'), verify=guardian.querySelector('button')
@@ -116,6 +112,17 @@ window.applicationForm = ({email, special, dates, available}) => {
     else field.before(mark)
   }
   updateGuardian()
+  const healthField=form.elements.건강정보
+  const healthConsent=form.querySelector('[data-term="health"]')
+  const consentMark=healthConsent.parentElement.querySelector('small')
+  function syncHealthConsent(){
+    const entered=!!healthField.value.trim()
+    healthConsent.required=entered
+    consentMark.textContent=entered?'*필수':'선택'
+    consentMark.classList.toggle('required-mark',entered)
+    healthConsent.setCustomValidity(entered && !healthConsent.checked ? '건강정보 수집에 동의하거나 주의사항 칸을 비워 주세요.' : '')
+  }
+  healthField.oninput=healthConsent.onchange=syncHealthConsent
   const status = form.querySelector('[role=status]')
   const fields = form.querySelector('fieldset')
   const phone = form.elements['연락처']
@@ -134,11 +141,12 @@ window.applicationForm = ({email, special, dates, available}) => {
       return
     }
     updateGuardian()
+    syncHealthConsent()
     if(!form.reportValidity()) return
     const {건강정보:healthText='',대리인확인,...data} = Object.fromEntries(new FormData(form))
     const choices=terms.map(([id,title])=>({
       title,accepted:form.querySelector('[data-term="'+id+'"]').checked,
-      text:form.querySelector('#term-'+id+' .wording').textContent
+      text:form.querySelector('#term-'+id).textContent
     }))
     const health=choices[1].accepted?healthText.trim():''
     if (!data.운동경험.trim()) {
