@@ -21,6 +21,76 @@ window.renderSocial = (social = {}) => {
 }
 
 const originalTitle = document.title.split(' | ')[0]
+window.renderPolicy=(topic,text,phone,page)=>{
+  const sms=topic.querySelector('.guide-sms')
+  sms.href='sms:'+phone.replace(/[^+0-9]/g,'')
+  sms.textContent='문자 상담　'+phone
+  const root=topic.querySelector('.policy')
+  if(root.sourceText===text)return
+  root.sourceText=text
+  root.replaceChildren()
+  const paths=[
+    'M4 5h16v16H4zM4 10h16M8 3v4m8-4v4',
+    'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2',
+    'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M7 12l3 3 7-7',
+    'M3 21h18M6 21V3h12v18M14 12h1',
+    'M5 5h14a3 3 0 0 1 0 6H5a3 3 0 1 1 3-3M2 8v9a3 3 0 0 0 3 3h14v-9M5 11v9',
+    'M3 8l3-5h12l3 5v13H3zM3 8h18M10 13a2 2 0 1 1 3 1.7L12 16m0 2v.1'
+  ]
+  function add(parent,tag,value=''){
+    const el=document.createElement(tag)
+    el.textContent=value
+    parent.append(el)
+    return el
+  }
+  function icon(parent,index){
+    parent.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[index]+'"/></svg>'
+  }
+  for(const block of text.trim().split(/\n\s*\n/)){
+    const lines=block.split('\n').map(s=>s.trim()).filter(Boolean)
+    if(!lines.length)continue
+    const box=add(root,'div')
+    const pairs=lines.every(line=>line.includes('|'))
+    if(pairs && page==='rules'){
+      box.className='policySummary'
+      lines.forEach((line,i)=>{
+        const [title,...value]=line.split('|')
+        const item=add(box,'div')
+        icon(item,i%3)
+        add(item,'strong',title.trim())
+        add(item,'span',value.join('|').trim())
+      })
+      continue
+    }
+    const heading=lines.length>1 && !pairs?lines.shift():''
+    const table=lines.every(line=>line.includes('|'))
+    box.className='policyRow'+(table || !heading?' wide':'')
+    if(heading){
+      const h=add(box,'h2')
+      if(page==='studio')icon(h,/매트/.test(heading)?4:/분실물/.test(heading)?5:/입실|시설/.test(heading)?3:2)
+      h.append(heading)
+    }
+    if(table){
+      const body=add(add(box,'table'),'tbody')
+      for(const line of lines){
+        const [label,...value]=line.split('|')
+        const row=add(body,'tr')
+        add(row,'th',label.trim()).scope='row'
+        add(row,'td',value.join('|').trim())
+      }
+    }else{
+      const list=add(box,'ul')
+      for(const line of lines){
+        const li=add(list,'li')
+        if(line.includes('지각') && line.includes('입장'))add(li,'mark',line)
+        else for(const part of line.split(/(\d+개월|\d+주|\d+시간 전|\d+분 전)/))
+          if(/^\d+(개월|주|시간 전|분 전)$/.test(part))add(li,'strong',part)
+          else li.append(part)
+      }
+    }
+  }
+}
+
 let currentRules = ''
 window.applicationForm = ({email, special, dates, available}) => {
   const form = document.createElement('form')
@@ -42,7 +112,7 @@ window.applicationForm = ({email, special, dates, available}) => {
       <label>운동 경험 여부와 내용<textarea name="운동경험" rows="2" maxlength="150" required placeholder="예) 필라테스 6개월 / 운동 경험 없음"></textarea></label>
       <div class="healthInfo">
         <div id="healthGuide" class="wording"></div>
-        <label>질병이나 주의할 점 (선택)<textarea name="건강정보" rows="2" maxlength="150" aria-describedby="healthGuide" placeholder="수업에 필요한 주의사항만 적어 주세요."></textarea></label>
+        <label>질병이나 주의할 점<textarea name="건강정보" rows="2" maxlength="150" required aria-describedby="healthGuide" placeholder="해당 사항이 없으면 ‘없음’이라고 적어 주세요."></textarea></label>
       </div>
       <label>문의 내용 (선택)<textarea name="문의" rows="3" maxlength="600" placeholder="건강정보는 위의 주의사항 칸에만 적어 주세요."></textarea></label>
       <input hidden name="_honey" autocomplete="off" tabindex="-1">
@@ -62,10 +132,10 @@ window.applicationForm = ({email, special, dates, available}) => {
     <p role="status"></p>`
   const terms=[
     ['personal','개인정보 수집 및 이용',true,'수업 접수와 연락을 위해 이름, 연락처, 성별, 나이, 운동 경험, 신청 수업과 선택 입력 내용, 해당 시 법정대리인 정보 및 동의 내역을 수집합니다. 관리자 접수함과 요가원 이메일에 각각 삭제 시까지 보관하며 메일 전송 서비스 FormSubmit은 30일간 보관합니다. 동의를 거부할 수 있으나 온라인 신청이 제한됩니다.'],
-    ['health','건강정보 수집 및 이용',false,'안전하고 편안한 수련을 위해\n회원님의 몸 상태에 맞는 수업을 진행하기 위해 현재 불편한 부위나 부상 이력, 질환 등 수련 시 주의해야 할 사항을 알려주세요.\n작성해 주신 내용은 안전한 수업 진행 및 개인별 지도 목적으로만 사용됩니다. 신청 내역을 삭제할 때까지 관리자 접수함에 보관하며 이메일과 엑셀에는 포함되지 않습니다. 동의하지 않아도 신청할 수 있습니다.'],
+    ['health','건강정보 수집 및 이용',true,'안전하고 편안한 수련을 위해\n회원님의 몸 상태에 맞는 수업을 진행하기 위해 현재 불편한 부위나 부상 이력, 질환 등 수련 시 주의해야 할 사항을 알려주세요.\n작성해 주신 내용은 안전한 수업 진행 및 개인별 지도 목적으로만 사용됩니다. 신청 내역을 삭제할 때까지 관리자 접수함에 보관하며 이메일과 엑셀에는 포함되지 않습니다. 동의를 거부할 수 있으나 온라인 신청이 제한됩니다.'],
     ['safety','수련 안전수칙 확인',true,'수업 전 몸 상태를 살피고 무리한 동작은 피해주세요. 불편하거나 통증이 느껴지면 동작을 멈추고 강사에게 알려주세요. 기구는 강사의 안내에 따라 사용해 주세요.'],
     ['rules','수강 및 환불 규정 확인',true,currentRules],
-    ['photo','사진·영상 촬영 및 홍보 활용',false,'수업 중 촬영한 사진과 영상을 요가원 소개 및 홍보 목적으로 홈페이지, 인스타그램, 네이버 블로그에 공개하는 데 동의합니다. 동의 철회 또는 홍보 종료 시까지 사용하며 요가원에 철회를 요청할 수 있습니다. 동의하지 않아도 신청할 수 있습니다.']
+    ['photo','사진·영상 촬영 및 홍보 활용',false,'수업 중 촬영한 사진과 영상을 요가원 소개 및 홍보 목적으로 홈페이지, 인스타그램, 네이버 블로그에 공개하는 데 동의합니다. 공개 전 사진과 영상에 나온 수강생의 얼굴은 모두 모자이크 처리합니다. 동의 철회 또는 홍보 종료 시까지 사용하며 요가원에 철회를 요청할 수 있습니다. 동의하지 않아도 신청할 수 있습니다.']
   ]
   for (const [id,title,required,text] of terms) {
     const row=document.createElement('div')
@@ -113,16 +183,7 @@ window.applicationForm = ({email, special, dates, available}) => {
   }
   updateGuardian()
   const healthField=form.elements.건강정보
-  const healthConsent=form.querySelector('[data-term="health"]')
-  const consentMark=healthConsent.parentElement.querySelector('small')
-  function syncHealthConsent(){
-    const entered=!!healthField.value.trim()
-    healthConsent.required=entered
-    consentMark.textContent=entered?'*필수':'선택'
-    consentMark.classList.toggle('required-mark',entered)
-    healthConsent.setCustomValidity(entered && !healthConsent.checked ? '건강정보 수집에 동의하거나 주의사항 칸을 비워 주세요.' : '')
-  }
-  healthField.oninput=healthConsent.onchange=syncHealthConsent
+  healthField.oninput=()=>healthField.setCustomValidity(healthField.value.trim()?'':'해당 사항이 없으면 없음이라고 적어 주세요.')
   const status = form.querySelector('[role=status]')
   const fields = form.querySelector('fieldset')
   const phone = form.elements['연락처']
@@ -141,7 +202,7 @@ window.applicationForm = ({email, special, dates, available}) => {
       return
     }
     updateGuardian()
-    syncHealthConsent()
+    healthField.oninput()
     if(!form.reportValidity()) return
     const {건강정보:healthText='',대리인확인,...data} = Object.fromEntries(new FormData(form))
     const choices=terms.map(([id,title])=>({
@@ -218,7 +279,7 @@ window.applicationForm = ({email, special, dates, available}) => {
 }
 
 window.renderInfo = (data) => {
-  const rules=['rules','refund'].map(key=>window.displayLabel(data.labels,key)+'\n'+(data.text[key] ?? ayus.descriptions[key][1])).join('\n\n')
+  const rules=['rules','refund'].map(key=>window.displayLabel(data.labels,key)+'\n'+(data.text[key] ?? ayus.descriptions[key][1]).replaceAll(' | ','　')).join('\n\n')
   if(rules!==currentRules){
     currentRules=rules
     const wording=document.querySelector('#term-rules .wording')
