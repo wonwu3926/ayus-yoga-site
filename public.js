@@ -94,6 +94,7 @@ window.renderPolicy=(topic,text,phone,page)=>{
       for(const line of lines){
         const li=add(list,'li')
         if(line.includes('지각') && line.includes('입장'))add(li,'mark',line)
+        else if(page==='prenatal'||page==='kids')li.textContent=line
         else for(const part of line.split(/(\d+개월|\d+주|\d+시간 전|\d+분 전)/))
           if(/^\d+(개월|주|시간 전|분 전)$/.test(part))add(li,'strong',part)
           else li.append(part)
@@ -146,8 +147,8 @@ window.applicationForm = ({email, special, dates, available}) => {
     ['personal','개인정보 수집 및 이용',true,'수업 접수와 연락을 위해 이름, 연락처, 성별, 나이, 운동 경험, 신청 수업과 선택 입력 내용, 해당 시 법정대리인 정보 및 동의 내역을 수집합니다. 관리자 접수함과 요가원 이메일에 각각 삭제 시까지 보관하며 메일 전송 서비스 FormSubmit은 30일간 보관합니다. 동의를 거부할 수 있으나 온라인 신청이 제한됩니다.'],
     ['health','건강정보 수집 및 이용',true,'안전하고 편안한 수련을 위해\n회원님의 몸 상태에 맞는 수업을 진행하기 위해 현재 불편한 부위나 부상 이력, 질환 등 수련 시 주의해야 할 사항을 알려주세요.\n작성해 주신 내용은 안전한 수업 진행 및 개인별 지도 목적으로만 사용됩니다. 신청 내역을 삭제할 때까지 관리자 접수함에 보관하며 이메일과 엑셀에는 포함되지 않습니다. 동의를 거부할 수 있으나 온라인 신청이 제한됩니다.'],
     ['safety','수련 안전수칙 확인',true,'수업 전 몸 상태를 살피고 무리한 동작은 피해주세요. 불편하거나 통증이 느껴지면 동작을 멈추고 강사에게 알려주세요. 기구는 강사의 안내에 따라 사용해 주세요.'],
-    ['rules','수강 및 환불 규정 확인',true,currentRules],
-    ['photo','사진·영상 촬영 및 홍보 활용',false,'수업 중 촬영한 사진과 영상을 요가원 소개 및 홍보 목적으로 홈페이지, 인스타그램, 네이버 블로그에 공개하는 데 동의합니다. 공개 전 사진과 영상에 나온 수강생의 얼굴은 모두 모자이크 처리합니다. 동의 철회 또는 홍보 종료 시까지 사용하며 요가원에 철회를 요청할 수 있습니다. 동의하지 않아도 신청할 수 있습니다.']
+    ['rules','수강·환불 및 수련실 이용 규정 확인',true,currentRules],
+    ['photo','초상권 사용 동의 (얼굴 모자이크)',false,'수업 중 사진과 영상을 촬영하고, 요가원 소개 및 홍보를 위해 홈페이지, 인스타그램, 네이버 블로그에 게시하는 데 동의합니다. 공개 전 사진과 영상에 나온 모든 수강생의 얼굴을 모자이크 처리합니다. 동의 철회 또는 홍보 종료 시까지 사용하며 요가원에 철회를 요청할 수 있습니다. 동의하지 않아도 신청할 수 있습니다.']
   ]
   for (const [id,title,required,text] of terms) {
     const row=document.createElement('div')
@@ -292,7 +293,7 @@ window.applicationForm = ({email, special, dates, available}) => {
 }
 
 window.renderInfo = (data) => {
-  const rules=['rules','refund'].map(key=>window.displayLabel(data.labels,key)+'\n'+(data.text[key] ?? ayus.descriptions[key][1]).replaceAll(' | ','　')).join('\n\n')
+  const rules=['rules','refund','studio'].map(key=>window.displayLabel(data.labels,key)+'\n'+(data.text[key] ?? ayus.descriptions[key][1]).replaceAll(' | ','　')).join('\n\n')
   if(rules!==currentRules){
     currentRules=rules
     const wording=document.querySelector('#term-rules .wording')

@@ -346,3 +346,5 @@ body[data-page="classes"] .page{padding-block:30px 36px}
   .detail-links .btn{flex:1;padding-inline:9px;font-size:15px;white-space:nowrap}
   .student label{font-size:14px}
 }
+#winterBreak{padding:18px 22px;margin-bottom:24px;border-radius:12px;background:#e5ecde;color:#284632;line-height:1.7}
+body:is([data-page="prenatal"],[data-page="kids"]) .topic-actions{text-align:center}

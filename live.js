@@ -33,6 +33,12 @@ window.displayLabel = (labels, key) => {
     return el
   }
   let activeSchedule
+  if(page==='prenatal'){
+    const refreshBreak=()=>{document.getElementById('winterBreak').hidden=monthView.today()>='2027-03-01'}
+    refreshBreak()
+    document.addEventListener('visibilitychange',refreshBreak)
+    setInterval(refreshBreak,60000)
+  }
   if(page==='schedule'){
     let day=monthView.today()
     const checkDay=()=>{
@@ -121,6 +127,9 @@ window.displayLabel = (labels, key) => {
     if(value.info.phone.replace(/\D/g,'')==='050713293926')value.info.phone=ayus.info.phone
     if (!/^[a-zA-Z0-9._+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(value.info.email)) value.info.email=ayus.info.email
     value.info.intake='form-email'
+    // Ignore the one-word drafts saved before the full class descriptions.
+    if (value.text.prenatal?.trim() === '임산부') delete value.text.prenatal
+    if (value.text.kids?.trim() === '키즈') delete value.text.kids
     value.labels ??= {}
     if (value.labels.rules === '수업 등록 및 수강규정') delete value.labels.rules
     if (value.title==='주간 시간표') value.title=ayus.title

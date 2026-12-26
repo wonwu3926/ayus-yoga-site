@@ -130,6 +130,6 @@ window.createCalendar = () => {
     }
     container.replaceChildren(list)
   }
-  return {rows,setRows,label,draw,member,lastPublished,period,monthShift,today,get selected(){return selected},select(key){selected=key}}
+  return {regular,rows,setRows,label,draw,member,lastPublished,period,monthShift,today,get selected(){return selected},select(key){selected=key}}
 }
 window.monthView=window.createCalendar()
