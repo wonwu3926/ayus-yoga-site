@@ -1,0 +1,67 @@
+header .install-link {
+  display: none;
+}
+
+header .install-link,
+.directory a.install-menu {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 760px) {
+  header .wrap {
+    height: auto;
+    min-height: 62px;
+    column-gap: 6px;
+  }
+
+  header .logo,
+  header .quick-guide,
+  header .install-link {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  header .quick-guide {
+    margin-right: 0;
+    text-align: center;
+  }
+
+  header .install-link {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--green, #3d5b45);
+    font-size: 13px;
+    line-height: 1.4;
+    text-align: center;
+  }
+
+  header #toggle {
+    flex: none;
+  }
+}
+
+@media (max-width: 360px) {
+  header .wrap {
+    width: calc(100% - 16px);
+    column-gap: 4px;
+  }
+
+  header .quick-guide {
+    padding-inline: 6px;
+    font-size: 13px;
+  }
+
+  header .install-link {
+    font-size: 12px;
+  }
+}
+
+@media (display-mode: standalone) {
+  header .install-link,
+  .directory a.install-menu {
+    display: none;
+  }
+}
