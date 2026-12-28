@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+ <rect width="512" height="512" fill="#f1ede1"/>
+ <g fill="none" stroke="#3d5b45" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M256 294 C208 259 199 208 256 148 C313 208 304 259 256 294Z"/>
+ <path d="M256 295 C196 306 144 262 141 209 C195 205 236 240 256 295"/>
+ <path d="M256 295 C316 306 368 262 371 209 C317 205 276 240 256 295"/>
+ <path d="M256 309 C216 334 174 327 147 300 M256 309 C296 334 338 327 365 300"/>
+ </g>
+ <circle cx="256" cy="117" r="13" fill="#85977a"/>
+ <text x="256" y="387" fill="#3d5b45" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="48" letter-spacing="6">AYUS</text>
+ 
+ </svg>
