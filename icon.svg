@@ -1,12 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
- <rect width="512" height="512" fill="#f1ede1"/>
- <g fill="none" stroke="#3d5b45" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
- <path d="M256 294 C208 259 199 208 256 148 C313 208 304 259 256 294Z"/>
- <path d="M256 295 C196 306 144 262 141 209 C195 205 236 240 256 295"/>
- <path d="M256 295 C316 306 368 262 371 209 C317 205 276 240 256 295"/>
- <path d="M256 309 C216 334 174 327 147 300 M256 309 C296 334 338 327 365 300"/>
- </g>
- <circle cx="256" cy="117" r="13" fill="#85977a"/>
- <text x="256" y="387" fill="#3d5b45" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="48" letter-spacing="6">AYUS</text>
- 
- </svg>
+ <rect width="512" height="512" fill="#f9f5e9"/>
+ <g transform="translate(256 256) scale(1.45) translate(-213 -457)" fill="none" stroke="#1e211d" stroke-width="4.7" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M121 461 C137 425 172 401 213 401 C254 401 289 425 305 461"/>
+ <path d="M143 430 L120 407 M177 408 L169 395 M213 401 L213 369 M249 408 L256 395 M282 430 L305 407"/>
+ <g stroke="none" fill="#1e211d"><circle cx="112" cy="398" r="3.6"/><circle cx="164" cy="383" r="3.6"/><circle cx="213" cy="356" r="3.6"/><circle cx="261" cy="383" r="3.6"/><circle cx="314" cy="398" r="3.6"/></g>
+ <circle cx="213" cy="442" r="10"/>
+ <path d="M177 483 C182 496 194 492 199 481 C203 472 203 457 213 457 C223 457 223 472 227 481 C232 492 244 496 249 483"/>
+ <path d="M213 506 C203 501 194 495 187 498 C177 501 180 514 190 515 C198 516 206 511 213 506 C220 501 229 495 236 498 C246 501 243 514 233 515 C225 516 220 511 213 506Z"/>
+ <path d="M136 495 Q213 573 291 495 C285 534 252 562 213 562 C173 562 141 534 136 495Z"/>
+ </g></svg>
